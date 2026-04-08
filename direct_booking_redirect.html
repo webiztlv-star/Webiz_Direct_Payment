@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Redirecting to app</title>
+
+  <script>
+    window.onload = function () {
+      const params = new URLSearchParams(window.location.search);
+      const officeId = params.get("officeId");
+      const paymentId = params.get("paymentId");
+
+      if (officeId && paymentId) {
+        const schemeHost = "webiz://webiz.com";
+        const path = "/directBookingSuccess";
+
+        // Passes both officeId and paymentId back to FlutterFlow exactly as needed
+        window.location.href = `${schemeHost}${path}?officeId=${encodeURIComponent(officeId)}&paymentId=${encodeURIComponent(paymentId)}&status=0`;
+      } 
+      else {
+        document.getElementById("status").textContent = "Missing officeId or paymentId.";
+      }
+    };
+  </script>
+
+  <style>
+    body { font-family: Arial, sans-serif; text-align:center; padding:50px;}
+    #status { color:#333; }
+  </style>
+</head>
+<body>
+  <h2 id="status">Redirecting back to your booking…</h2>
+</body>
+</html>
